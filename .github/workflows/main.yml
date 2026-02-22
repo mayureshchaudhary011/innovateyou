@@ -1,0 +1,56 @@
+<<<<<<< HEAD
+name: Deploy to GitHub Pages
+=======
+name: CI Build
+>>>>>>> b30c6cd5dc0b55c41c4519c84e559d5dd1e1f5c9
+
+on:
+  push:
+    branches:
+      - main
+
+<<<<<<< HEAD
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+=======
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Project
+        run: npm run build --if-present
+>>>>>>> b30c6cd5dc0b55c41c4519c84e559d5dd1e1f5c9
